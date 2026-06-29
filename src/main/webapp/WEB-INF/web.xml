@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+         http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+         version="2.5">
+
+    <display-name>E-Commerce Order System</display-name>
+    <description>简易电商订单管理系统 - NoSQL数据库课程设计</description>
+
+    <!-- 欢迎页面 -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- 字符编码过滤器 -->
+    <filter>
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>com.ecommerce.servlet.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 会话超时配置 -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- ========== Servlet 声明 ========== -->
+
+    <!-- 数据库初始化Servlet -->
+    <servlet>
+        <servlet-name>initDBServlet</servlet-name>
+        <servlet-class>com.ecommerce.servlet.InitDBServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <!-- 已结账订单查询 -->
+    <servlet>
+        <servlet-name>settledOrderServlet</servlet-name>
+        <servlet-class>com.ecommerce.servlet.SettledOrderServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>settledOrderServlet</servlet-name>
+        <url-pattern>/settledOrders</url-pattern>
+    </servlet-mapping>
+
+    <!-- 未结账订单查询 -->
+    <servlet>
+        <servlet-name>unsettledOrderServlet</servlet-name>
+        <servlet-class>com.ecommerce.servlet.UnsettledOrderServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>unsettledOrderServlet</servlet-name>
+        <url-pattern>/unsettledOrders</url-pattern>
+    </servlet-mapping>
+
+    <!-- 分类别汇总 -->
+    <servlet>
+        <servlet-name>categorySummaryServlet</servlet-name>
+        <servlet-class>com.ecommerce.servlet.CategorySummaryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categorySummaryServlet</servlet-name>
+        <url-pattern>/categorySummary</url-pattern>
+    </servlet-mapping>
+
+</web-app>

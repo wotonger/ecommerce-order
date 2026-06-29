@@ -64,5 +64,4 @@ ecommerce-order/
 6. 访问 http://localhost:8080/ecommerce
 
 ## 作者
-
-3124003105 吴桐
+wotonger
